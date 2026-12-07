@@ -1,0 +1,44 @@
+{
+  "project_name": "transformer_sequence_transduction",
+  "problem": "The goal is to implement the Transformer model, a sequence transduction model based solely on attention mechanisms that dispenses with recurrence and convolutions entirely, achieving state-of-the-art results on machine translation (WMT 2014 English-to-German and English-to-French) and generalizing to tasks like English constituency parsing.",
+  "modules": [
+    "transformer.model",
+    "transformer.attention",
+    "transformer.layers",
+    "transformer.positional_encoding",
+    "transformer.optimization",
+    "transformer.data"
+  ],
+  "files": [
+    "transformer/__init__.py",
+    "transformer/attention.py",
+    "transformer/layers.py",
+    "transformer/positional_encoding.py",
+    "transformer/model.py",
+    "transformer/optimization.py",
+    "transformer/data.py",
+    "train.py",
+    "evaluate.py"
+  ],
+  "dependencies": [
+    "torch",
+    "numpy",
+    "nltk",
+    "sacrebleu"
+  ],
+  "implementation_steps": [
+    "Implement scaled dot-product attention and multi-head attention in transformer/attention.py.",
+    "Implement sinusoidal positional encodings in transformer/positional_encoding.py.",
+    "Implement position-wise feed-forward networks, residual connections, and layer normalization in transformer/layers.py.",
+    "Construct the encoder and decoder stacks with N=6 layers (or N=4 for parsing) in transformer/model.py.",
+    "Implement weight tying between embedding layers and the pre-softmax linear transformation, and multiply embedding weights by the square root of dmodel in transformer/model.py.",
+    "Implement the custom learning rate schedule with warmup steps and Adam optimizer parameters in transformer/optimization.py.",
+    "Implement data loading, batching by approximate sequence length, and label smoothing regularization in transformer/data.py and transformer/optimization.py.",
+    "Write the training loop in train.py supporting checkpoints and checkpoint averaging.",
+    "Write evaluation scripts in evaluate.py using beam search and calculating BLEU scores."
+  ],
+  "missing_information": [
+    "Exact source code repository implementation details from tensor2tensor are abstracted away, requiring standard PyTorch idioms to match architectural specifications.",
+    "Exact hardware specific distributed training setup code beyond single machine 8 GPU specifications."
+  ]
+}

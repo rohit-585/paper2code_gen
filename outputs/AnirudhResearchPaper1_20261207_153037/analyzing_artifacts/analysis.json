@@ -1,0 +1,51 @@
+{
+  "paper_facts": [
+    {
+      "fact": "DDIMs can produce high-quality samples 10× to 50× faster in terms of wall-clock time compared to DDPMs.",
+      "source": "Abstract",
+      "confidence": "high"
+    },
+    {
+      "fact": "The non-Markovian forward processes generalize DDPMs while leading to the same training objective (surrogate objective equivalent to L1).",
+      "source": "Section 3.2, Theorem 1",
+      "confidence": "high"
+    },
+    {
+      "fact": "DDIMs allow trading off computation for sample quality, performing semantically meaningful image interpolation directly in the latent space, and reconstructing observations with low error.",
+      "source": "Abstract",
+      "confidence": "high"
+    },
+    {
+      "fact": "DDIM sampling can be viewed as Euler integration for a particular ordinary differential equation (ODE) corresponding to a continuous-time analog of DDPM.",
+      "source": "Section 4.3, Proposition 1",
+      "confidence": "high"
+    }
+  ],
+  "inferences": [
+    {
+      "inference": "Pretrained DDPM checkpoints can be directly plugged into DDIM sampling algorithms without requiring model retraining, because the training objective remains identical regardless of the choice of the non-Markovian parameter sigma."
+    },
+    {
+      "inference": "The deterministic nature of DDIM generative processes allows initial latent variables x_T to act as informative high-level semantic latent representations for downstream applications like encoding and reconstruction."
+    }
+  ],
+  "missing_information": [
+    {
+      "missing_information": "Exact source code repository links and training log files for models trained from scratch, specifically the CelebA 64x64 model."
+    },
+    {
+      "missing_information": "Direct download URLs for pretrained checkpoints of CIFAR10, LSUN Bedroom, and LSUN Church models referenced from the original DDPM implementation."
+    }
+  ],
+  "implementation_notes": [
+    {
+      "implementation_note": "U-Net architecture based on Wide ResNet following Ho et al. (2020) must be used for noise/score prediction."
+    },
+    {
+      "implementation_note": "Sampling sub-sequences tau should use linear or quadratic selection schedules depending on the dataset."
+    },
+    {
+      "implementation_note": "Spherical linear interpolation (slerp) should be applied on initial latent variables x_T to perform latent-space interpolation under deterministic DDIM settings."
+    }
+  ]
+}

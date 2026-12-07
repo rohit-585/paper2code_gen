@@ -1,0 +1,37 @@
+{
+  "project_name": "denoising_diffusion_implicit_models",
+  "problem": "Accelerating generation and enabling deterministic latent-space representation and interpolation in diffusion-based generative models without retraining via non-Markovian forward processes and implicit sampling (DDIM).",
+  "modules": [
+    "models.unet",
+    "diffusion.ddpm",
+    "diffusion.ddim",
+    "evaluation.metrics",
+    "utils.slerp"
+  ],
+  "files": [
+    "models/unet.py",
+    "diffusion/ddim.py",
+    "evaluation/metrics.py",
+    "utils/slerp.py",
+    "main.py"
+  ],
+  "dependencies": [
+    "torch",
+    "torchvision",
+    "numpy",
+    "scipy",
+    "pytorch-fid"
+  ],
+  "implementation_steps": [
+    "Define the Wide ResNet U-Net architecture for noise/score prediction matching Ho et al. (2020).",
+    "Implement the forward diffusion schedules and training loss objective (L1 objective) matching DDPM.",
+    "Implement the generalized non-Markovian sampling equations supporting accelerated trajectories tau and stochasticity parameter eta (yielding DDPM when eta=1 and DDIM when eta=0).",
+    "Implement latent-space interpolation using spherical linear interpolation (slerp) on initial latent variables x_T for deterministic DDIM models.",
+    "Implement evaluation routines including FID score computation and reconstruction error measurement from latent space.",
+    "Set up the main experiment runner to reproduce generation, speed-up comparisons, interpolation, and reconstruction tasks across datasets (CIFAR10, CelebA, LSUN Bedroom, LSUN Church)."
+  ],
+  "missing_information": [
+    "Exact source code repository links or specific hyperparameter configurations for training the CelebA 64x64 model from scratch beyond standard U-Net details.",
+    "Pretrained checkpoint URLs for CIFAR10, LSUN Bedroom, and LSUN Church models from the original DDPM implementation."
+  ]
+}

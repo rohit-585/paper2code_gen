@@ -1,0 +1,17 @@
+{
+  "syntax_valid": true,
+  "required_files_present": false,
+  "python_files_checked": [
+    "config.py",
+    "decoding.py",
+    "evaluation.py",
+    "model.py",
+    "rescoring.py",
+    "train.py"
+  ],
+  "imports_executed": false,
+  "safe_execution_note": "Generated code was not executed on the host.",
+  "errors": [
+    "Missing required files: evaluate.py"
+  ]
+}

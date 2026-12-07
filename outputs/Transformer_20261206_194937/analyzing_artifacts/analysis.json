@@ -1,0 +1,44 @@
+{
+  "paper_facts": [
+    {
+      "fact": "The Transformer model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task.",
+      "source": "Abstract",
+      "confidence": 1.0
+    },
+    {
+      "fact": "The Transformer model establishes a new single-model state-of-the-art BLEU score of 41.8 on the WMT 2014 English-to-French translation task after training for 3.5 days on eight GPUs.",
+      "source": "Abstract",
+      "confidence": 1.0
+    },
+    {
+      "fact": "The base model uses N = 6 layers, dmodel = 512, dff = 2048, and h = 8 attention heads.",
+      "source": "Section 3.1, Section 3.3, Section 3.2.2, Table 3",
+      "confidence": 1.0
+    },
+    {
+      "fact": "The big model uses N = 6 layers, dmodel = 1024, dff = 4096, and h = 16 attention heads.",
+      "source": "Table 3",
+      "confidence": 1.0
+    },
+    {
+      "fact": "The Adam optimizer is used with beta1 = 0.9, beta2 = 0.98, epsilon = 1e-9, and a custom learning rate schedule with 4000 warmup steps.",
+      "source": "Section 5.3",
+      "confidence": 1.0
+    }
+  ],
+  "inferences": [
+    "The Transformer architecture can replace recurrent and convolutional layers entirely in sequence transduction tasks while maintaining superior parallelization and training efficiency.",
+    "Sinusoidal and learned positional encodings yield nearly identical performance, but sinusoidal encodings are preferred for potential length extrapolation.",
+    "Multi-head attention enables the model to jointly attend to information from different representation subspaces at different positions."
+  ],
+  "missing_information": [
+    "Exact distributed multi-GPU training framework initialization code beyond specifying 8 NVIDIA P100 GPUs.",
+    "Exact source code implementation details from the legacy tensor2tensor library beyond the architectural descriptions provided in the paper."
+  ],
+  "implementation_notes": [
+    "Implement Scaled Dot-Product Attention using softmax(Q K^T / sqrt(dk)) * V.",
+    "Implement Multi-Head Attention by projecting queries, keys, and values h times, running attention in parallel, and projecting back.",
+    "Apply residual connections around each sub-layer followed by layer normalization (LayerNorm(x + Sublayer(x))).",
+    "Share weight matrix between input/output embedding layers and the pre-softmax linear transformation, scaling embedding weights by sqrt(dmodel)."
+  ]
+}

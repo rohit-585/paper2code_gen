@@ -1,0 +1,40 @@
+{
+  "project_name": "sequence_to_sequence_learning",
+  "problem": "Mapping variable-length input sequences to variable-length output sequences using a multilayered Long Short-Term Memory (LSTM) encoder-decoder architecture, applied to the WMT'14 English to French translation task.",
+  "modules": [
+    "data_preprocessing",
+    "model",
+    "training",
+    "decoding",
+    "rescoring",
+    "evaluation"
+  ],
+  "files": [
+    "data_preprocessing.py",
+    "model.py",
+    "training.py",
+    "decoding.py",
+    "rescoring.py",
+    "evaluation.py"
+  ],
+  "dependencies": [
+    "torch",
+    "numpy",
+    "nltk",
+    "sacrebleu"
+  ],
+  "implementation_steps": [
+    "Implement data preprocessing to handle source and target vocabularies (160k source, 80k target), map out-of-vocabulary words to '<UNK>', append '<EOS>' to sentences, and reverse source sentences.",
+    "Bucket and group training sequences of similar lengths into minibatches of size 128 for efficient computation.",
+    "Build the 4-layer deep LSTM encoder-decoder architecture in PyTorch with 1000-dimensional embeddings and 1000 hidden units per layer.",
+    "Implement parameter initialization from a uniform distribution between -0.08 and 0.08.",
+    "Implement the training loop using SGD with a fixed learning rate of 0.7 for 5 epochs, followed by halving the learning rate every half epoch up to 7.5 epochs, incorporating gradient norm clipping (scaling when norm exceeds 5).",
+    "Implement a left-to-right beam-search decoder with beam size B to extract translations from the trained LSTM model.",
+    "Implement an n-best list rescoring module to combine the LSTM log probabilities with SMT baseline scores.",
+    "Implement evaluation routines using cased BLEU score computation against ground truth test sets."
+  ],
+  "missing_information": [
+    "Exact hardware parallelization infrastructure script for the 8-GPU layer-wise and softmax-parallel pipeline.",
+    "The raw WMT'14 selected subset text files and pre-computed SMT 1000-best lists (which are external datasets)."
+  ]
+}
